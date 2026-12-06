@@ -7,8 +7,6 @@ vim.g.maplocalleader = " "
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
--- Dedicated Go tools; no shell PATH changes required.
-vim.env.PATH = vim.fn.stdpath("data") .. "/go/bin:" .. vim.env.PATH
 require("config.lazy")
 
 require("config.codex").setup()
@@ -16,3 +14,5 @@ require("config.codex").setup()
 require("config.helper").setup()
 
 require("config.gitui").setup()
+
+require("config.docker").setup()

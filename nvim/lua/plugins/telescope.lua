@@ -1,6 +1,6 @@
 return {
   "nvim-telescope/telescope.nvim", branch = "0.1.x", cmd = "Telescope",
-  dependencies = { "nvim-lua/plenary.nvim" },
+  dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
   keys = {
     { "<leader><space>", function() require("config.search").files() end, desc = "Hızlı dosya arama" },
     { "<leader>ff", function() require("config.search").files() end, desc = "Dosya bul" },

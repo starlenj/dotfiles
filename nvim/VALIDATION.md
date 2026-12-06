@@ -16,7 +16,3 @@ Geçen kontroller:
 Test edilen eklenti revizyonları lazy-lock.json içindedir. Kurulum/güncelleme sonrasında :Lazy restore ile bunlara dönülebilir.
 
 Sınırlar: Gerçek C#/Java/Flutter vb. projelerde LSP bağlantısı, build, completion sonuçları veya formatter çıktıları test edilmedi; external tool ve tüm parser kurulumları yapılmadı. C# latency/CPU ölçümü yapılmadı. GUI görsel inceleme yerine headless uygulama/highlight kontrolü yapıldı. DAP dahil değildir.
-
-## Go — 14 Ekim 2026
-
-Go LSP initialize/hover/completion, Conform import düzenleme ve format, dört parser yükleme ve örnek go test kontrolleri geçti. Debug adapter initialize oldu; macOS debug süreci başlatılamadığı için breakpoint doğrulanmadı. Dosya izleme EMFILE hatası temiz Neovim ile de bu çalıştırma ortamında üretildi. Etkileşimli menü ve gerçek kullanıcı projeleri bu kontrolde denenmedi.

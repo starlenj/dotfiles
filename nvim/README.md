@@ -1,6 +1,6 @@
 # Hafif Neovim — macOS
 
-LazyVim dağıtımı içermez. lazy.nvim yalnızca eklenti yöneticisidir. Neovim **0.12+** gerekir: güncel roslyn.nvim ve Treesitter main API'si kullanılır. Go DAP yalnızca debug kısayoluyla yüklenir. Ağır dashboard, bufferline veya Flutter framework eklentisi eklenmedi. Leader: **Space**.
+LazyVim dağıtımı içermez. lazy.nvim yalnızca eklenti yöneticisidir. Neovim **0.12+** gerekir: güncel roslyn.nvim ve Treesitter main API'si kullanılır. DAP, ağır dashboard, bufferline veya Flutter framework eklentisi eklenmedi. Leader: **Space**.
 
 ## Kurulum
 
@@ -59,7 +59,6 @@ Roslyn için Crashdummyy registry tanımlıdır. Registry hatasında `:MasonUpda
 
 | Dil | LSP | Gereken runtime / formatter |
 |---|---|---|
-| Go | gopls | Go SDK; goimports → gofumpt; isteğe bağlı Delve |
 | C# | Roslyn (`roslyn`) | Projenin .NET SDK'sı; CSharpier veya Roslyn format fallback |
 | C/C++ | clangd | Xcode CLI; clang-format; projenin compile_commands.json dosyası |
 | Rust | rust-analyzer | rustup, cargo, rustfmt, clippy |
@@ -126,8 +125,6 @@ Ayarlar `lua/plugins/lsp.lua` içindedir. Unimported namespace completion isters
 | Space uh | Inlay hints aç-kapat |
 | gcc / gc + hareket / görsel gc | Yorum satırı (yerleşik) |
 | Shift+h / Shift+l / Space bd | Önceki / sonraki buffer / kapat |
-| Space h | Yatay split aç (alt alta) |
-| Space v | Dikey split aç (yan yana) |
 | Ctrl+h/j/k/l / Space sv/sh | Pencere değiştir / dikey-yatay böl |
 | [h / ]h / Space gp | Önceki / sonraki Git hunk / preview |
 | Space gs / gr / gb | Hunk stage / hunk geri al / blame |
@@ -136,7 +133,7 @@ Ayarlar `lua/plugins/lsp.lua` içindedir. Unimported namespace completion isters
 
 Completion: Ctrl+Space menüyü açar, Ctrl+n/p seçim, Ctrl+y kabul, Ctrl+e kapat; Tab/Shift+Tab snippet alanları arasında geçer. Enter normal Enter davranışını korur. Autopairs otomatik parantez/tırnak kapatır.
 
-`:Format` elle formatlar; `:FormatOnSave` mevcut oturum için otomatik formatı açıp kapatır (mevcut ayarda açık). JS/TS'de proje-local Prettier yapılandırması dikkate alınır. Manuel format LSP fallback kullanır; `:ConformInfo` hangi formatter'ın bulunduğunu gösterir.
+`:Format` elle formatlar; `:FormatOnSave` mevcut oturum için otomatik formatı açıp kapatır (varsayılan kapalı). JS/TS'de proje-local Prettier yapılandırması dikkate alınır. Manuel format LSP fallback kullanır; `:ConformInfo` hangi formatter'ın bulunduğunu gösterir.
 
 ## Yapı ve bakım
 
@@ -152,42 +149,3 @@ Treesitter 20.000 satır / 1 MiB üzerindeki dosyalarda başlatılmaz. Completio
 - [jdtls temel LSP entegrasyonu](https://github.com/neovim/nvim-lspconfig/blob/master/lsp/jdtls.lua)
 
 Doğrulama kapsamı için paketteki `VALIDATION.md` dosyasını oku.
-
-## Go geliştirme
-
-Go SDK PATH üzerinde bulunmalıdır. `gopls`, `goimports`, `gofumpt` ve `dlv`
-`stdpath("data")/go/bin` içine kurulmuştur; Neovim bu dizini kendi PATH'ine ekler.
-Diğer dil ayarları korunur. Mevcut Blink LSP tamamlama, tanıma gitme, rename,
-referanslar ve kod aksiyonları Go dosyalarında da çalışır.
-
-`Space cf` / `:Format`: önce goimports, sonra gofumpt. Kaydederken format
-mevcut ayarda açıktır; `:FormatOnSave` ile mevcut oturumda açılıp kapatılır.
-Go, gomod, gowork, gosum Treesitter parser listesine eklenmiştir.
-
-Go projesini `go.mod` / `go.work` kökünde aç. `:checkhealth vim.lsp` ile gopls,
-`:ConformInfo` ile formatter durumunu kontrol et.
-
-İsteğe bağlı debugger yalnızca `Space d...` tuşlarıyla yüklenir:
-
-| Tuş | İşlem |
-|---|---|
-| Space db | Breakpoint aç/kapat |
-| Space dc | Debug başlat / devam; açılan listeden Go yapılandırmasını seç |
-| Space dn / di / do | Sonraki satır / fonksiyona gir / fonksiyondan çık |
-| Space dt | İmleç altındaki Go testini debug et |
-| Space dr | Debug konsolu; değişkenleri incele |
-| Space dq | Debug oturumunu durdur |
-
-Ağır debug UI eklenmedi. Debugger'ı kullanmazsan yüklenmez.
-Araçları güncellemek için (indirme ve derleme yapar):
-
-```sh
-GOBIN="$HOME/.local/share/nvim/go/bin" go install golang.org/x/tools/gopls@latest
-GOBIN="$HOME/.local/share/nvim/go/bin" go install golang.org/x/tools/cmd/goimports@latest
-GOBIN="$HOME/.local/share/nvim/go/bin" go install mvdan.cc/gofumpt@latest
-GOBIN="$HOME/.local/share/nvim/go/bin" go install github.com/go-delve/delve/cmd/dlv@latest
-```
-
-Resmî kaynaklar: [gopls](https://go.dev/gopls/),
-[Conform](https://github.com/stevearc/conform.nvim),
-[nvim-dap-go](https://github.com/leoluz/nvim-dap-go).

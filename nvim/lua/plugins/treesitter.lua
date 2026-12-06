@@ -1,7 +1,7 @@
 return {
   "nvim-treesitter/nvim-treesitter", branch = "main", lazy = false, build = ":TSUpdate",
   config = function()
-    local parsers = { "go", "gomod", "gowork", "gosum", "c", "cpp", "c_sharp", "rust", "java", "javascript", "typescript", "tsx",
+    local parsers = { "c", "cpp", "c_sharp", "rust", "java", "javascript", "typescript", "tsx",
       "dart", "lua", "vim", "vimdoc", "query", "json", "html", "css", "bash", "yaml", "markdown", "markdown_inline" }
     require("nvim-treesitter").setup({})
     -- Install only on demand; no network work on every startup.
